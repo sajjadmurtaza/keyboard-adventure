@@ -60,8 +60,9 @@ describe("seo", () => {
   });
 
   it("ships long-tail landings for partial matches", () => {
-    expect(SEO_PAGES.length).toBeGreaterThanOrEqual(6);
+    expect(SEO_PAGES.length).toBeGreaterThanOrEqual(7);
     expect(seoPageBySlug("typing-games-for-kids")?.h1).toMatch(/typing games/i);
+    expect(seoPageBySlug("home-row-keys-for-kids")?.h1).toMatch(/home row/i);
     expect(seoPageBySlug("missing")).toBeUndefined();
     const page = seoPageBySlug("preschool-keyboard-practice");
     expect(page).toBeTruthy();

@@ -13,12 +13,15 @@ English product UI. Crawlable marketing HTML on `/` (parent guide below the play
 - /learn-to-type-for-kids
 - /preschool-keyboard-practice
 - /finger-placement-for-kids
+- /home-row-keys-for-kids
 - /free-typing-practice-for-children
 - /abc-typing-for-kids
 - /parents
 - /sitemap.xml
 - /robots.txt
 - /llms.txt
+
+Dev preview routes under /dev/ are not for indexing.
 
 ## Product facts
 

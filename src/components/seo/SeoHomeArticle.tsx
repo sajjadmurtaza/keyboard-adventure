@@ -137,14 +137,14 @@ export function SeoHomeArticle() {
           <h2 id="seo-faq-h2" className="text-2xl font-bold">
             Frequently asked questions
           </h2>
-          <dl className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {HOME_FAQS.map((item) => (
               <div key={item.q}>
-                <dt className="font-bold">{item.q}</dt>
-                <dd className="mt-1 leading-relaxed text-[#4a4d63]">{item.a}</dd>
+                <h3 className="text-lg font-bold">{item.q}</h3>
+                <p className="mt-1 leading-relaxed text-[#4a4d63]">{item.a}</p>
               </div>
             ))}
-          </dl>
+          </div>
         </section>
       </div>
     </article>

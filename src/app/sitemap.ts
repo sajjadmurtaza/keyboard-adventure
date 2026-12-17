@@ -14,7 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/${page.slug}`),
       lastModified: now,
       changeFrequency: "weekly" as const,
-      priority: page.slug === "typing-games-for-kids" ? 0.9 : 0.8,
+      priority:
+        page.slug === "typing-games-for-kids"
+          ? 0.9
+          : page.slug === "home-row-keys-for-kids"
+            ? 0.85
+            : 0.8,
     })),
   ];
 }

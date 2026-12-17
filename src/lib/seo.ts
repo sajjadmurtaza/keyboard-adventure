@@ -280,6 +280,46 @@ export const SEO_PAGES: SeoPage[] = [
     ],
   },
   {
+    slug: "home-row-keys-for-kids",
+    title: "Home Row Keys for Kids | F and J Keyboard Practice",
+    description:
+      "Learn home row keys for kids with F and J first, tactile bumps, finger hints, and accurate one-key practice. Free in the browser.",
+    h1: "Home row keys for kids",
+    eyebrow: "F · J · Home row anchors",
+    intro:
+      "Home row keys for kids start with F and J — the anchors with bumps on a real keyboard. Keyboard Adventure opens there so children can plant their hands before more letters arrive.",
+    sections: [
+      {
+        heading: "Why F and J come first",
+        body: "Lesson 1 focuses on F and J so early typists feel the home-row bumps and see a finger hint under each target. That geography matters more than racing the alphabet in random order.",
+      },
+      {
+        heading: "Then space, then new keys",
+        body: "After F and J, a later lesson adds the space bar. New keys unlock in order while finished letters can visit as short review — still one giant letter on screen at a time.",
+      },
+      {
+        heading: "Home row without adult drills",
+        body: "This is not a timed WPM test. Wrong keys never skip ahead. Parents get a calm path into home-row basics that matches preschool and early elementary attention spans.",
+      },
+    ],
+    keywords: [
+      "home row keys for kids",
+      "F and J keys for beginners",
+      "home row typing for children",
+      "learn home row kids",
+    ],
+    faqs: [
+      {
+        q: "Does Keyboard Adventure start on the home row?",
+        a: "Yes. The first lesson practices F and J, the home-row keys with tactile bumps.",
+      },
+      {
+        q: "Is this the same as full touch typing?",
+        a: "It builds home-row awareness and letter-to-key mapping first. Full speed drills can come later.",
+      },
+    ],
+  },
+  {
     slug: "free-typing-practice-for-children",
     title: "Free Typing Practice for Children | No Signup, No Ads",
     description:
@@ -295,7 +335,7 @@ export const SEO_PAGES: SeoPage[] = [
       },
       {
         heading: "Privacy-minded by design",
-        body: "Name and progress live in localStorage on the device. Optional Magic Dress-Up camera stays off until a parent allows it and the child starts the mirror; tracking runs on-device.",
+        body: "Name and progress stay in the browser on this device only. Optional Magic Dress-Up camera stays off until a parent allows it and the child starts the mirror; tracking runs on-device.",
       },
       {
         heading: "Start in under a minute",

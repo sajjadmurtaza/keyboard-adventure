@@ -33,5 +33,8 @@ test("robots and sitemap list topic pages", async ({ request }) => {
   const xml = await sitemap.text();
   expect(xml).toContain("typing-games-for-kids");
   expect(xml).toContain("preschool-keyboard-practice");
+  expect(xml).toContain("home-row-keys-for-kids");
   expect(xml).toContain("parents");
+  const robotsText = await robots.text();
+  expect(robotsText).toMatch(/Disallow:\s*\/dev/i);
 });

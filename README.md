@@ -283,12 +283,15 @@ npx playwright test tests/e2e/dress-up.spec.ts
 
 Optional: set `NEXT_PUBLIC_SITE_URL` to the public domain so sitemap, canonical, and Open Graph URLs match production. SEO title, description, robots, sitemap, JSON-LD, a crawlable **For parents** article on `/`, and long-tail topic pages are in the app. They never include the child’s name.
 
+Product SEO playbook (intent, page map, privacy rules): [`docs/SEO-STRATEGY.md`](docs/SEO-STRATEGY.md).
+
 Topic landings (also in `sitemap.xml`):
 
 - `/typing-games-for-kids`
 - `/learn-to-type-for-kids`
 - `/preschool-keyboard-practice`
 - `/finger-placement-for-kids`
+- `/home-row-keys-for-kids`
 - `/free-typing-practice-for-children`
 - `/abc-typing-for-kids`
 - `/parents`

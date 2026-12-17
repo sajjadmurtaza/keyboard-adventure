@@ -50,8 +50,17 @@ for (const page of SEO_PAGES) {
   }
   if (page.sections.length < 2) fail(`thin landing ${page.slug}`);
   if (page.faqs.length < 2) fail(`landing FAQ too small ${page.slug}`);
+  const blob = `${page.title}\n${page.description}\n${page.h1}\n${page.intro}\n${page.sections
+    .map((s) => `${s.heading}\n${s.body}`)
+    .join("\n")}\n${page.faqs.map((f) => `${f.q}\n${f.a}`).join("\n")}`;
+  if (/Fatima|caspar_id|progress-v1|localStorage/i.test(blob)) {
+    fail(`landing leaked private/internal tokens ${page.slug}`);
+  }
 }
-ok("landing pages unique and sized");
+if (!slugs.has("home-row-keys-for-kids")) {
+  fail("missing home-row-keys-for-kids landing");
+}
+ok("landing pages unique, sized, and privacy-clean");
 
 const graph = jsonLd();
 if (!graph["@graph"]?.length) fail("empty json-ld");
@@ -65,6 +74,7 @@ if (/Fatima|caspar_id|progress-v1/i.test(serialized)) {
 for (const file of [
   "public/llms.txt",
   "public/humans.txt",
+  "docs/SEO-STRATEGY.md",
   "src/app/robots.ts",
   "src/app/sitemap.ts",
   "src/components/seo/SeoHomeArticle.tsx",

@@ -60,14 +60,14 @@ export function SeoMarketingPage({ page }: { page: SeoPage }) {
           <h2 id="landing-faq" className="text-2xl font-bold">
             FAQ
           </h2>
-          <dl className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {page.faqs.map((item) => (
               <div key={item.q}>
-                <dt className="font-bold">{item.q}</dt>
-                <dd className="mt-1 leading-relaxed text-[#4a4d63]">{item.a}</dd>
+                <h3 className="text-lg font-bold">{item.q}</h3>
+                <p className="mt-1 leading-relaxed text-[#4a4d63]">{item.a}</p>
               </div>
             ))}
-          </dl>
+          </div>
         </section>
 
         <section className="flex flex-col gap-3 border-t border-[#d7e7f5] pt-8">
