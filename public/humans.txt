@@ -1,0 +1,9 @@
+/* Team */
+Keyboard Adventure
+
+/* Site */
+Standards: HTML5, Next.js App Router
+Language: en
+Audience: Children ~4–8 learning keyboard letters; parents searching typing games
+Doctype: HTML5
+SEO: crawlable parent guide on / plus topic landings for long-tail queries

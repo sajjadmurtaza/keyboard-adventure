@@ -281,7 +281,19 @@ npx playwright test tests/e2e/dress-up.spec.ts
 2. Import the repo in Vercel (Next.js defaults).
 3. Deploy.
 
-Optional: set `NEXT_PUBLIC_SITE_URL` to the public domain so sitemap, canonical, and Open Graph URLs match production. SEO title, description, robots, sitemap, and JSON-LD are already in the app. They never include the child’s name.
+Optional: set `NEXT_PUBLIC_SITE_URL` to the public domain so sitemap, canonical, and Open Graph URLs match production. SEO title, description, robots, sitemap, JSON-LD, a crawlable **For parents** article on `/`, and long-tail topic pages are in the app. They never include the child’s name.
+
+Topic landings (also in `sitemap.xml`):
+
+- `/typing-games-for-kids`
+- `/learn-to-type-for-kids`
+- `/preschool-keyboard-practice`
+- `/finger-placement-for-kids`
+- `/free-typing-practice-for-children`
+- `/abc-typing-for-kids`
+- `/parents`
+
+Validate locally: `npm run test:seo`.
 
 Do **not** copy screenshots into `public/`. GitHub shows `docs/screenshots/` in this README. `.vercelignore` keeps those PNGs out of the Vercel deployment.
 

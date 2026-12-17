@@ -1,0 +1,33 @@
+# Keyboard Adventure
+
+> Free typing games and beginner keyboard practice for children ages ~4–8.
+> One giant letter, a matching picture, then the correct key — wrong keys never skip ahead.
+> No accounts, no ads. Child name and progress stay in the browser (never in URLs or SEO text).
+
+English product UI. Crawlable marketing HTML on `/` (parent guide below the play canvas) plus long-tail topic pages.
+
+## Primary URLs
+
+- / — play the free typing game + parent FAQ
+- /typing-games-for-kids
+- /learn-to-type-for-kids
+- /preschool-keyboard-practice
+- /finger-placement-for-kids
+- /free-typing-practice-for-children
+- /abc-typing-for-kids
+- /parents
+- /sitemap.xml
+- /robots.txt
+- /llms.txt
+
+## Product facts
+
+- Audience: children ~4–8; parents set name, layout, voice, camera gate
+- Skills: letter recognition, ABC keys, home-row F/J, space bar, finger hints
+- Stack: web browser; physical keyboard recommended
+- Optional Magic Dress-Up: on-device MediaPipe; camera off by default
+- Price: free (WebApplication offer price 0)
+
+## Do not invent
+
+No student accounts, no cloud storage of child progress, no ads in-product.

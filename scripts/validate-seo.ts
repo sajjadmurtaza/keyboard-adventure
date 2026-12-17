@@ -1,0 +1,81 @@
+import { existsSync } from "fs";
+import { join } from "path";
+import {
+  HOME_FAQS,
+  SEO_PAGES,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_TITLE,
+  jsonLd,
+  siteUrl,
+} from "../src/lib/seo";
+
+let failed = 0;
+function fail(msg: string) {
+  failed += 1;
+  console.error(`FAIL: ${msg}`);
+}
+function ok(msg: string) {
+  console.log(`OK: ${msg}`);
+}
+
+if (!siteUrl().startsWith("http")) fail(`bad site url ${siteUrl()}`);
+else ok(`site ${siteUrl()}`);
+
+if (SITE_TITLE.length < 20 || SITE_TITLE.length > 70) fail(`title length ${SITE_TITLE.length}`);
+else ok(`title ${SITE_TITLE.length}`);
+
+if (SITE_DESCRIPTION.length < 70 || SITE_DESCRIPTION.length > 200) {
+  fail(`description length ${SITE_DESCRIPTION.length}`);
+} else ok(`description ${SITE_DESCRIPTION.length}`);
+
+if (SITE_KEYWORDS.length < 12) fail("too few keywords");
+else ok(`keywords ${SITE_KEYWORDS.length}`);
+
+if (HOME_FAQS.length < 6) fail("FAQ too small");
+else ok(`FAQ ${HOME_FAQS.length}`);
+
+if (SEO_PAGES.length < 5) fail("too few SEO landings");
+else ok(`SEO landings ${SEO_PAGES.length}`);
+
+const slugs = new Set<string>();
+for (const page of SEO_PAGES) {
+  if (slugs.has(page.slug)) fail(`duplicate slug ${page.slug}`);
+  slugs.add(page.slug);
+  if (page.title.length < 20 || page.title.length > 70) {
+    fail(`landing title length ${page.slug} ${page.title.length}`);
+  }
+  if (page.description.length < 70 || page.description.length > 200) {
+    fail(`landing description length ${page.slug} ${page.description.length}`);
+  }
+  if (page.sections.length < 2) fail(`thin landing ${page.slug}`);
+  if (page.faqs.length < 2) fail(`landing FAQ too small ${page.slug}`);
+}
+ok("landing pages unique and sized");
+
+const graph = jsonLd();
+if (!graph["@graph"]?.length) fail("empty json-ld");
+else ok(`json-ld nodes ${graph["@graph"].length}`);
+
+const serialized = JSON.stringify(graph);
+if (/Fatima|caspar_id|progress-v1/i.test(serialized)) {
+  fail("json-ld leaked private/child tokens");
+} else ok("json-ld has no child data");
+
+for (const file of [
+  "public/llms.txt",
+  "public/humans.txt",
+  "src/app/robots.ts",
+  "src/app/sitemap.ts",
+  "src/components/seo/SeoHomeArticle.tsx",
+  "src/app/[slug]/page.tsx",
+]) {
+  if (!existsSync(join(process.cwd(), file))) fail(`missing ${file}`);
+}
+ok("crawl artifacts present");
+
+if (failed) {
+  console.error(`\nSEO validation failed: ${failed}`);
+  process.exit(1);
+}
+console.log("\nSEO validation passed — Keyboard Adventure EN");

@@ -959,9 +959,9 @@ function Home({
         line={name ? `Ready, ${name}?` : "Ready for an adventure?"}
         accessories={accessories}
       />
-      <h1 className="font-[family-name:var(--font-display)] text-5xl font-bold text-[#7657E8] sm:text-7xl">
+      <p className="font-[family-name:var(--font-display)] text-5xl font-bold text-[#7657E8] sm:text-7xl">
         ⭐ Keyboard Adventure
-      </h1>
+      </p>
       <p className="font-[family-name:var(--font-display)] text-2xl font-semibold">
         Ready for an adventure?
       </p>

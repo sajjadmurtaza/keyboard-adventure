@@ -4,7 +4,14 @@ import { Analytics } from "@vercel/analytics/next";
 import { Fredoka, Nunito } from "next/font/google";
 import { ProductionGuards } from "@/components/ProductionGuards";
 import { NO_SELECT_CSS } from "@/utils/pageLock";
-import { SITE_DESCRIPTION, SITE_TITLE, jsonLd, siteUrl } from "@/lib/seo";
+import {
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+  jsonLd,
+  siteUrl,
+} from "@/lib/seo";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -23,26 +30,31 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
     default: SITE_TITLE,
-    template: "%s – Keyboard Adventure",
+    template: `%s – ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  applicationName: "Keyboard Adventure",
-  keywords: [
-    "typing for kids",
-    "keyboard practice for children",
-    "learn keyboard letters",
-    "kids typing lessons",
-    "beginner typing practice",
-    "touch typing for children",
-  ],
-  authors: [{ name: "Keyboard Adventure" }],
+  applicationName: SITE_NAME,
+  keywords: [...SITE_KEYWORDS],
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl(),
-    siteName: "Keyboard Adventure",
+    siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
@@ -51,7 +63,12 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
-  icons: { icon: "/icon.svg" },
+  category: "education",
+  classification: "Kids typing games, beginner keyboard practice",
+  icons: {
+    icon: "/icon.svg",
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
 };
 
 export const viewport: Viewport = {

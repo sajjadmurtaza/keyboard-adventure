@@ -1,14 +1,17 @@
 import type { MetadataRoute } from "next";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Keyboard Adventure",
-    short_name: "Adventure",
-    description: "Fun typing practice for kids.",
+    name: SITE_NAME,
+    short_name: "Typing Kids",
+    description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: "#F4FBFF",
     theme_color: "#7657E8",
+    categories: ["education", "kids", "games"],
+    lang: "en",
     icons: [
       {
         src: "/icon.svg",

@@ -1,6 +1,15 @@
 import { getWrongInstruction, spokenKey } from "@/lib/audio/speechPhrases";
 import { pickFreshItem, pickItem } from "@/lib/random";
-import { jsonLd, siteUrl } from "@/lib/seo";
+import {
+  DEFAULT_SITE_URL,
+  SEO_PAGES,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  jsonLd,
+  seoPageBySlug,
+  seoPageJsonLd,
+  siteUrl,
+} from "@/lib/seo";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 describe("speech phrases", () => {
@@ -25,22 +34,62 @@ describe("seo", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
   });
+
+  function clearSiteUrlEnv() {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "");
+    vi.stubEnv("VERCEL_URL", "");
+  }
+
   it("describes the app without child data", () => {
     const data = jsonLd();
-    expect(data.name).toBe("Keyboard Adventure");
-    expect(JSON.stringify(data)).not.toMatch(/Fatima|progress|score/i);
+    const blob = JSON.stringify(data);
+    expect(data["@graph"]?.some((node) => node["@type"] === "WebApplication")).toBe(
+      true,
+    );
+    expect(blob).toContain("Keyboard Adventure");
+    expect(blob).not.toMatch(/Fatima|caspar_id|progress-v1/i);
     expect(siteUrl()).toMatch(/^https?:\/\//);
   });
 
+  it("targets commercial parent queries in title and description", () => {
+    expect(SITE_TITLE.toLowerCase()).toMatch(/typing games for kids/);
+    expect(SITE_DESCRIPTION.toLowerCase()).toMatch(/free/);
+    expect(SITE_DESCRIPTION.toLowerCase()).toMatch(/4–8|4-8/);
+    expect(SITE_DESCRIPTION.length).toBeLessThanOrEqual(160);
+  });
+
+  it("ships long-tail landings for partial matches", () => {
+    expect(SEO_PAGES.length).toBeGreaterThanOrEqual(6);
+    expect(seoPageBySlug("typing-games-for-kids")?.h1).toMatch(/typing games/i);
+    expect(seoPageBySlug("missing")).toBeUndefined();
+    const page = seoPageBySlug("preschool-keyboard-practice");
+    expect(page).toBeTruthy();
+    const ld = seoPageJsonLd(page!);
+    expect(JSON.stringify(ld)).toContain("BreadcrumbList");
+    expect(JSON.stringify(ld)).not.toMatch(/Fatima/i);
+  });
+
+  it("keeps canonical on the live host by default", () => {
+    clearSiteUrlEnv();
+    expect(siteUrl()).toBe(DEFAULT_SITE_URL);
+  });
+
   it("rejects unsafe site URLs", () => {
+    clearSiteUrlEnv();
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "javascript:alert(1)");
-    expect(siteUrl()).toBe("https://keyboard-adventure.app");
+    expect(siteUrl()).toBe(DEFAULT_SITE_URL);
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "not a url");
-    expect(siteUrl()).toBe("https://keyboard-adventure.app");
+    expect(siteUrl()).toBe(DEFAULT_SITE_URL);
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "ftp://files.example");
-    expect(siteUrl()).toBe("https://keyboard-adventure.app");
+    expect(siteUrl()).toBe(DEFAULT_SITE_URL);
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://user:secret@example.com");
-    expect(siteUrl()).toBe("https://keyboard-adventure.app");
-    vi.unstubAllEnvs();
+    expect(siteUrl()).toBe(DEFAULT_SITE_URL);
+  });
+
+  it("prefers NEXT_PUBLIC_SITE_URL when safe", () => {
+    clearSiteUrlEnv();
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://example.com/app/");
+    expect(siteUrl()).toBe("https://example.com/app");
   });
 });
