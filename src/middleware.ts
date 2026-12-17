@@ -18,7 +18,7 @@ export function middleware(request: NextRequest) {
       "Content-Type": "text/markdown; charset=utf-8",
       Vary: "Accept",
       "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
-      Link: '</llms.txt>; rel="describedby"; type="text/markdown", </sitemap.xml>; rel="index"; type="application/xml"',
+      Link: '</llms.txt>; rel="describedby"; type="text/markdown", </sitemap.xml>; rel="index"; type="application/xml", </humans.txt>; rel="author"',
     },
   });
 }
