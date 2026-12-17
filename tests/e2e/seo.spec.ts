@@ -50,3 +50,19 @@ test("robots and sitemap list topic pages", async ({ request }) => {
   const robotsText = await robots.text();
   expect(robotsText).toMatch(/Disallow:\s*\/dev/i);
 });
+
+test("AEO link header and markdown negotiation", async ({ request }) => {
+  const home = await request.get("/");
+  expect(home.ok()).toBeTruthy();
+  const link = home.headers()["link"] ?? "";
+  expect(link).toMatch(/llms\.txt/);
+  expect(link).toMatch(/describedby/i);
+  const md = await request.get("/", {
+    headers: { Accept: "text/markdown" },
+  });
+  expect(md.ok()).toBeTruthy();
+  expect(md.headers()["content-type"] ?? "").toMatch(/text\/markdown/);
+  const body = await md.text();
+  expect(body).toMatch(/Little fingers/);
+  expect(body).toContain("# ");
+});

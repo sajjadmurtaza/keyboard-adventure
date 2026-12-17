@@ -10,6 +10,7 @@ import {
   seoPageJsonLd,
   siteUrl,
 } from "@/lib/seo";
+import { markdownForPath, prefersMarkdown } from "@/lib/seoMarkdown";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 describe("speech phrases", () => {
@@ -103,5 +104,17 @@ describe("seo", () => {
     clearSiteUrlEnv();
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://example.com/app/");
     expect(siteUrl()).toBe("https://example.com/app");
+  });
+
+  it("serves markdown negotiation for home and landings", () => {
+    expect(prefersMarkdown("text/markdown")).toBe(true);
+    expect(prefersMarkdown("text/html")).toBe(false);
+    expect(prefersMarkdown("text/markdown;q=0.9, text/html;q=0.8")).toBe(true);
+    expect(prefersMarkdown("text/html;q=1, text/markdown;q=0.5")).toBe(false);
+    const home = markdownForPath("/");
+    expect(home).toMatch(/Little fingers/);
+    expect(home).toContain("/privacy");
+    expect(markdownForPath("/privacy")).toMatch(/Privacy for little learners/);
+    expect(markdownForPath("/missing-page")).toBeNull();
   });
 });

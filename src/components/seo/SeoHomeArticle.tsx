@@ -46,18 +46,40 @@ export function SeoHomeArticle() {
           <p className="flex flex-wrap gap-4">
             <a
               href="#play"
+              title="Start free Keyboard Adventure typing practice"
               className="font-bold text-[#7657E8] underline decoration-2 underline-offset-4"
             >
               Start Playing Free
             </a>
             <Link
               href="/parents"
+              title="Parents' guide to settings and privacy"
               className="font-bold text-[#7657E8] underline decoration-2 underline-offset-4"
             >
               A Guide for Parents
             </Link>
           </p>
         </header>
+
+        <section className="flex flex-col gap-3" aria-labelledby="seo-why-pick-h2">
+          <h2 id="seo-why-pick-h2" className="text-2xl font-bold">
+            Built for first-time little fingers
+          </h2>
+          <p className="leading-relaxed">
+            Keyboard Adventure is a specialized typing game for young beginners,
+            not a miniature version of adult speed tests. Picture cues support
+            letter recognition, voice can name the object when enabled, and the
+            lesson waits for the right key so early muscle memory stays accurate.
+            English, German, and French layouts are available for the toy
+            keyboard hints while the on-screen letter remains the correct answer.
+          </p>
+          <p className="leading-relaxed">
+            Families who want typing games without ads or signup can open the
+            site on any computer with a keyboard and start immediately. Teachers
+            can use the same calm turns on shared lab machines without creating
+            student accounts — see the teachers guide for classroom tips.
+          </p>
+        </section>
 
         <section className="flex flex-col gap-3" aria-labelledby="seo-how-h2">
           <h2 id="seo-how-h2" className="text-2xl font-bold">
@@ -127,6 +149,7 @@ export function SeoHomeArticle() {
               <li key={page.slug}>
                 <Link
                   href={`/${page.slug}`}
+                  title={page.title}
                   className="font-semibold text-[#7657E8] underline underline-offset-2"
                 >
                   {page.h1}
@@ -136,6 +159,7 @@ export function SeoHomeArticle() {
             <li>
               <Link
                 href="/parents"
+                title="Parents' Guide to Keyboard Adventure"
                 className="font-semibold text-[#7657E8] underline underline-offset-2"
               >
                 Parents guide (settings)
@@ -144,6 +168,7 @@ export function SeoHomeArticle() {
             <li>
               <Link
                 href="/privacy"
+                title="Privacy | Keyboard Adventure for Kids"
                 className="font-semibold text-[#7657E8] underline underline-offset-2"
               >
                 Privacy for little learners
@@ -152,6 +177,7 @@ export function SeoHomeArticle() {
             <li>
               <Link
                 href="/teachers"
+                title="Teachers' Guide | Keyboard Adventure Classroom Use"
                 className="font-semibold text-[#7657E8] underline underline-offset-2"
               >
                 Teachers&apos; classroom guide
@@ -160,6 +186,7 @@ export function SeoHomeArticle() {
             <li>
               <Link
                 href="/about"
+                title="About Keyboard Adventure | Typing for Little Learners"
                 className="font-semibold text-[#7657E8] underline underline-offset-2"
               >
                 About Keyboard Adventure

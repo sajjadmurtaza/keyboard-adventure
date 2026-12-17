@@ -19,12 +19,14 @@ export function SeoMarketingPage({ page }: { page: SeoPage }) {
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
+            title={`${SITE_NAME} home — free typing games for kids`}
             className="font-[family-name:var(--font-fredoka)] text-xl font-bold text-[#7657E8]"
           >
             {SITE_NAME}
           </Link>
           <Link
             href="/#play"
+            title="Play free Keyboard Adventure typing game"
             className="rounded-full bg-[#7657E8] px-4 py-2 text-sm font-bold text-white"
           >
             Play free typing game
@@ -43,6 +45,7 @@ export function SeoMarketingPage({ page }: { page: SeoPage }) {
         <p>
           <Link
             href="/#play"
+            title="Start Keyboard Adventure free typing practice"
             className="inline-flex min-h-12 items-center rounded-full bg-[#7657E8] px-6 font-bold text-white shadow-md"
           >
             Start Keyboard Adventure
@@ -77,6 +80,7 @@ export function SeoMarketingPage({ page }: { page: SeoPage }) {
               <li key={item.slug}>
                 <Link
                   href={`/${item.slug}`}
+                  title={item.title}
                   className="font-semibold text-[#7657E8] underline underline-offset-2"
                 >
                   {item.h1}
@@ -86,6 +90,7 @@ export function SeoMarketingPage({ page }: { page: SeoPage }) {
             <li>
               <Link
                 href="/"
+                title="Back to Keyboard Adventure free typing game"
                 className="font-semibold text-[#7657E8] underline underline-offset-2"
               >
                 Back to the free typing game

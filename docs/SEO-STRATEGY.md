@@ -27,7 +27,11 @@ Do **not** optimize for adult WPM drills, paid courses, or app-store installs. T
 | Canonical / OG | `siteUrl()` + `NEXT_PUBLIC_SITE_URL` when custom domain ships |
 | JSON-LD | Organization, WebSite, WebApplication (free), HowTo, FAQPage |
 | `public/llms.txt` | Short product facts for assistants — no invented accounts/ads |
+| HTTP `Link` header | Points agents at `/llms.txt`, sitemap, humans.txt without HTML parse |
+| `Accept: text/markdown` | Middleware returns markdown for `/` and SEO landings |
 | `npm run test:seo` | Title/description length, landings, privacy leak scan, artifact presence |
+
+DNS-AID (`_index._agents…` SVCB) needs DNS zone control — not available on `*.vercel.app`. Add it when a custom domain is under your DNS.
 
 Verify **anonymous** HTML after deploy (not only `npm run dev`). Confirm indexing in Google Search Console (human step).
 

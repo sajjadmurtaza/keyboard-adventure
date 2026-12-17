@@ -66,7 +66,11 @@ export const metadata: Metadata = {
   category: "education",
   classification: "Kids typing games, beginner keyboard practice",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico",
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
 };

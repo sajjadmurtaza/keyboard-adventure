@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+/** AEO discovery without parsing HTML (RFC 8288 Link). DNS-AID needs DNS zone control. */
+const discoveryLinkHeader =
+  '</llms.txt>; rel="describedby"; type="text/markdown", </sitemap.xml>; rel="index"; type="application/xml", </humans.txt>; rel="author"';
+
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -9,6 +13,7 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "Link", value: discoveryLinkHeader },
 ];
 
 const mediapipeCacheHeaders = [

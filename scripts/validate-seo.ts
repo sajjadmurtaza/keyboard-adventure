@@ -1,4 +1,4 @@
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 import {
   HOME_FAQS,
@@ -91,12 +91,21 @@ for (const file of [
   "docs/SEO-STRATEGY.md",
   "src/app/robots.ts",
   "src/app/sitemap.ts",
+  "src/app/apple-icon.tsx",
+  "src/app/icon.tsx",
+  "src/middleware.ts",
+  "src/lib/seoMarkdown.ts",
   "src/components/seo/SeoHomeArticle.tsx",
   "src/app/[slug]/page.tsx",
 ]) {
   if (!existsSync(join(process.cwd(), file))) fail(`missing ${file}`);
 }
 ok("crawl artifacts present");
+
+const nextConfig = readFileSync(join(process.cwd(), "next.config.ts"), "utf8");
+if (!nextConfig.includes('rel="describedby"') || !nextConfig.includes("/llms.txt")) {
+  fail("next.config missing AEO Link header for llms.txt");
+} else ok("AEO Link header configured");
 
 if (failed) {
   console.error(`\nSEO validation failed: ${failed}`);
