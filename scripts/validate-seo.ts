@@ -57,8 +57,22 @@ for (const page of SEO_PAGES) {
     fail(`landing leaked private/internal tokens ${page.slug}`);
   }
 }
-if (!slugs.has("home-row-keys-for-kids")) {
-  fail("missing home-row-keys-for-kids landing");
+for (const required of [
+  "home-row-keys-for-kids",
+  "privacy",
+  "about",
+  "teachers",
+  "typing-games-for-kids",
+  "free-typing-practice-for-children",
+]) {
+  if (!slugs.has(required)) fail(`missing ${required} landing`);
+}
+const gamesTitle = SEO_PAGES.find((p) => p.slug === "typing-games-for-kids")?.title ?? "";
+if (/^Free Typing Games for Kids/i.test(gamesTitle)) {
+  fail("typing-games-for-kids title cannibalizes homepage");
+}
+if (!SITE_TITLE.includes("Keyboard Adventure")) {
+  fail("SITE_TITLE missing brand");
 }
 ok("landing pages unique, sized, and privacy-clean");
 

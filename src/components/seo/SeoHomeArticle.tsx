@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { HOME_FAQS, SEO_PAGES, SITE_NAME } from "@/lib/seo";
+import { HOME_FAQS, SEO_PAGES, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
 
-const RELATED = SEO_PAGES.filter((page) => page.slug !== "parents");
+const TOPIC_LINKS = SEO_PAGES.filter(
+  (page) => !["parents", "privacy", "about", "teachers"].includes(page.slug),
+);
 
 /**
  * Crawlable parent-facing copy on `/`. Lives below the play canvas so kids
@@ -17,19 +19,21 @@ export function SeoHomeArticle() {
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
         <header className="flex flex-col gap-3">
           <p className="text-sm font-bold uppercase tracking-wide text-[#7657E8]">
-            For parents · Free typing for kids
+            For parents · Ages 4–8
           </p>
           <h1
             id="seo-home-h1"
             className="font-[family-name:var(--font-fredoka)] text-3xl font-bold text-[#7657E8] sm:text-4xl"
           >
-            Free typing games for kids ages 4–8
+            Free typing games for little learners
           </h1>
+          <p className="text-xl font-semibold text-[#34364A]">{SITE_TAGLINE}</p>
           <p className="text-lg leading-relaxed">
-            <strong>{SITE_NAME}</strong> is free beginner keyboard practice in
-            the browser: one giant letter, a matching picture, and the correct
-            key. Wrong keys never skip ahead. No accounts, no ads, and the
-            child&apos;s name stays on this device.
+            Help your child discover the keyboard, one letter and one happy
+            moment at a time. <strong>{SITE_NAME}</strong> is free beginner
+            keyboard practice in the browser: one giant letter, a matching
+            picture, and the correct key. Wrong keys never skip ahead. No
+            accounts, no ads, and the child&apos;s name stays on this device.
           </p>
           <p className="leading-relaxed">
             Parents searching for typing games for kids, preschool keyboard
@@ -39,13 +43,19 @@ export function SeoHomeArticle() {
             presses, then short celebrations that keep motivation high without
             rushing mistakes.
           </p>
-          <p>
+          <p className="flex flex-wrap gap-4">
             <a
               href="#play"
               className="font-bold text-[#7657E8] underline decoration-2 underline-offset-4"
             >
-              Jump back to play
+              Start Playing Free
             </a>
+            <Link
+              href="/parents"
+              className="font-bold text-[#7657E8] underline decoration-2 underline-offset-4"
+            >
+              A Guide for Parents
+            </Link>
           </p>
         </header>
 
@@ -107,12 +117,13 @@ export function SeoHomeArticle() {
             Explore typing topics
           </h2>
           <p className="leading-relaxed">
-            These guides expand on common parent searches. Each page links back
-            to the free game so crawlers and families can move between topics
-            and play.
+            These guides expand on common parent searches. Each page has its own
+            job — accuracy-first games, lesson path, preschool, finger hints,
+            home row, privacy-minded free practice, or ABC letter recognition —
+            and links back to play.
           </p>
           <ul className="grid gap-2 sm:grid-cols-2">
-            {RELATED.map((page) => (
+            {TOPIC_LINKS.map((page) => (
               <li key={page.slug}>
                 <Link
                   href={`/${page.slug}`}
@@ -127,7 +138,31 @@ export function SeoHomeArticle() {
                 href="/parents"
                 className="font-semibold text-[#7657E8] underline underline-offset-2"
               >
-                Parents guide (privacy &amp; settings)
+                Parents guide (settings)
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/privacy"
+                className="font-semibold text-[#7657E8] underline underline-offset-2"
+              >
+                Privacy for little learners
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/teachers"
+                className="font-semibold text-[#7657E8] underline underline-offset-2"
+              >
+                Teachers&apos; classroom guide
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/about"
+                className="font-semibold text-[#7657E8] underline underline-offset-2"
+              >
+                About Keyboard Adventure
               </Link>
             </li>
           </ul>

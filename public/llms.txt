@@ -1,22 +1,26 @@
 # Keyboard Adventure
 
 > Free typing games and beginner keyboard practice for children ages ~4–8.
+> Tagline: Little fingers. Big adventures.
 > One giant letter, a matching picture, then the correct key — wrong keys never skip ahead.
 > No accounts, no ads. Child name and progress stay in the browser (never in URLs or SEO text).
 
-English product UI. Crawlable marketing HTML on `/` (parent guide below the play canvas) plus long-tail topic pages.
+English product UI. Crawlable marketing HTML on `/` (parent guide below the play canvas) plus long-tail topic and trust pages.
 
 ## Primary URLs
 
-- / — play the free typing game + parent FAQ
-- /typing-games-for-kids
+- / — play the free typing game + parent FAQ (owns general “typing games for kids”)
+- /typing-games-for-kids — accuracy-first beginner keyboard games
 - /learn-to-type-for-kids
 - /preschool-keyboard-practice
 - /finger-placement-for-kids
 - /home-row-keys-for-kids
-- /free-typing-practice-for-children
+- /free-typing-practice-for-children — no ads / no signup / device-local privacy
 - /abc-typing-for-kids
 - /parents
+- /privacy
+- /about
+- /teachers
 - /sitemap.xml
 - /robots.txt
 - /llms.txt
@@ -30,7 +34,8 @@ Dev preview routes under /dev/ are not for indexing.
 - Stack: web browser; physical keyboard recommended
 - Optional Magic Dress-Up: on-device MediaPipe; camera off by default
 - Price: free (WebApplication offer price 0)
+- Layouts: Auto, English, German, French (toy board / hints)
 
 ## Do not invent
 
-No student accounts, no cloud storage of child progress, no ads in-product.
+No student accounts, no cloud storage of child progress, no ads in-product, no fabricated review ratings.

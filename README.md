@@ -287,14 +287,17 @@ Product SEO playbook (intent, page map, privacy rules): [`docs/SEO-STRATEGY.md`]
 
 Topic landings (also in `sitemap.xml`):
 
-- `/typing-games-for-kids`
+- `/typing-games-for-kids` — accuracy-first beginner games
 - `/learn-to-type-for-kids`
 - `/preschool-keyboard-practice`
 - `/finger-placement-for-kids`
 - `/home-row-keys-for-kids`
-- `/free-typing-practice-for-children`
+- `/free-typing-practice-for-children` — no ads / no signup
 - `/abc-typing-for-kids`
 - `/parents`
+- `/privacy`
+- `/about`
+- `/teachers`
 
 Validate locally: `npm run test:seo`.
 

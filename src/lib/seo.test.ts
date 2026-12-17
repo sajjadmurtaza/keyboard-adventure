@@ -60,15 +60,26 @@ describe("seo", () => {
   });
 
   it("ships long-tail landings for partial matches", () => {
-    expect(SEO_PAGES.length).toBeGreaterThanOrEqual(7);
-    expect(seoPageBySlug("typing-games-for-kids")?.h1).toMatch(/typing games/i);
+    expect(SEO_PAGES.length).toBeGreaterThanOrEqual(10);
+    expect(seoPageBySlug("typing-games-for-kids")?.h1).toMatch(/beginner keyboard/i);
     expect(seoPageBySlug("home-row-keys-for-kids")?.h1).toMatch(/home row/i);
+    expect(seoPageBySlug("privacy")?.h1).toMatch(/privacy/i);
+    expect(seoPageBySlug("about")?.h1).toMatch(/about/i);
+    expect(seoPageBySlug("teachers")?.h1).toMatch(/teachers/i);
     expect(seoPageBySlug("missing")).toBeUndefined();
     const page = seoPageBySlug("preschool-keyboard-practice");
     expect(page).toBeTruthy();
     const ld = seoPageJsonLd(page!);
     expect(JSON.stringify(ld)).toContain("BreadcrumbList");
     expect(JSON.stringify(ld)).not.toMatch(/Fatima/i);
+  });
+
+  it("keeps topic pages distinct from homepage commercial query", () => {
+    const games = seoPageBySlug("typing-games-for-kids")!;
+    const free = seoPageBySlug("free-typing-practice-for-children")!;
+    expect(games.title.toLowerCase()).not.toMatch(/^free typing games for kids/);
+    expect(free.h1.toLowerCase()).toMatch(/without ads|no signup|without signup/);
+    expect(SITE_TITLE).toMatch(/Keyboard Adventure/);
   });
 
   it("keeps canonical on the live host by default", () => {

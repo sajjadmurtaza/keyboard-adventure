@@ -34,36 +34,37 @@ export function siteUrl(): string {
 
 export const SITE_NAME = "Keyboard Adventure";
 
-/** Commercial primary title — parent search intent first */
+/** Positioning line from the SEO audit — first-time little learners. */
+export const SITE_TAGLINE = "Little fingers. Big adventures.";
+
+/** Commercial title includes brand (audit §5). */
 export const SITE_TITLE =
-  "Typing Games for Kids Ages 4–8 | Free Keyboard Practice";
+  "Free Typing Games for Kids Ages 4–8 | Keyboard Adventure";
 
 export const SITE_DESCRIPTION =
-  "Free typing games for kids ages 4–8. Learn ABC keys, finger placement, and beginner keyboard skills one letter at a time. No accounts, no ads.";
+  "Help little fingers learn the keyboard with fun letters, pictures and voice-guided practice. Free for ages 4–8, with no ads or signup.";
 
 /** Broad + long-tail phrases for partial / small-match queries */
 export const SITE_KEYWORDS = [
   "typing games for kids",
+  "free typing games for kids",
+  "typing practice for kids",
+  "typing games without ads",
+  "typing games without signup",
+  "keyboard practice for preschoolers",
+  "kindergarten typing games",
+  "typing games for 4-year-olds",
+  "typing games for 5-year-olds",
+  "ABC keyboard games",
+  "letter recognition typing game",
+  "learn keyboard letters",
+  "home row typing for kids",
+  "finger placement for typing",
+  "keyboard games for beginners",
   "typing for kids",
   "free typing practice for children",
   "learn to type ages 4-8",
-  "keyboard practice for children",
-  "kids typing lessons",
-  "beginner typing practice",
-  "touch typing for children",
   "preschool keyboard practice",
-  "kindergarten typing games",
-  "ABC typing for kids",
-  "learn keyboard letters",
-  "finger placement for kids",
-  "home row keys for kids",
-  "typing practice preschool",
-  "online typing for kids free",
-  "children learn to type",
-  "kids typing game no download",
-  "letter recognition keyboard",
-  "space bar practice for kids",
-  "F and J keys for beginners",
   "Keyboard Adventure",
 ] as const;
 
@@ -115,78 +116,78 @@ export type SeoPage = {
 };
 
 /**
- * Long-tail landings so partial queries (preschool, ABC, finger, free, kindergarten)
- * still have a crawlable page that can rank.
+ * One primary intent per page (audit §7). Homepage owns general “typing games
+ * for kids”; topic pages must not repeat the same free-game pitch.
  */
 export const SEO_PAGES: SeoPage[] = [
   {
     slug: "typing-games-for-kids",
-    title: "Typing Games for Kids | Free Online Keyboard Practice",
+    title: "Beginner Keyboard Games for Kids | Keyboard Adventure",
     description:
-      "Play free typing games for kids online. One letter, one picture, one key — wrong keys never skip. Built for ages 4–8, no download.",
-    h1: "Typing games for kids (free online)",
-    eyebrow: "Free · Browser · Ages 4–8",
+      "Accuracy-first beginner keyboard games for little learners. Wrong keys never skip ahead — unlike speed races and random key games.",
+    h1: "Beginner keyboard games that wait for the right key",
+    eyebrow: "Accuracy before speed",
     intro:
-      "Looking for typing games for kids that actually teach the keyboard? Keyboard Adventure shows one giant letter, a matching picture, and waits for the correct key. It is a free online typing game — no accounts, no ads, no app install.",
+      "Most kids typing games reward any key or race a timer. Keyboard Adventure is a beginner keyboard game built for first-time little fingers: one giant letter, one picture, and the correct key before anything moves on.",
     sections: [
       {
-        heading: "Why parents pick this over random typing sites",
-        body: "Many kids typing games race the clock or skip ahead on any key. Here the lesson stays locked until the right letter is pressed, so preschool and early elementary practice builds real keyboard memory.",
+        heading: "How this differs from speed typing sites",
+        body: "TypingClub, Typing.com, and similar platforms teach broader typing curricula. Here the job is gentler: introduce the keyboard to ages 4–8 without competitive WPM drills or crowded screens.",
       },
       {
-        heading: "What the child practices",
-        body: "Letter recognition, home-row starters F and J, space bar, finger placement hints on a toy QWERTY, and short celebrations after each correct key. Lessons unlock in order so new keys build on finished ones.",
+        heading: "What makes a turn",
+        body: "A matching picture appears, voice can name it when enabled, and the toy keyboard shows a finger hint. Celebrations reward correct keys; mistakes stay on the same letter.",
       },
       {
-        heading: "Play on a real keyboard",
-        body: "A computer with a physical keyboard works best for finger practice. The on-screen toy keyboard mirrors English, German, or French layouts while matching still follows the letter on screen.",
+        heading: "When to use this guide",
+        body: "Use this page when you want the accuracy-first beginner-game angle. For the main free play experience, start on the homepage. For privacy and no-signup details, see the free practice guide.",
       },
     ],
     keywords: [
-      "typing games for kids",
-      "kids typing game free",
-      "online typing games for children",
-      "typing game for kids no download",
+      "beginner keyboard games for kids",
+      "accuracy typing games kids",
+      "keyboard games without speed test",
+      "first keyboard game for children",
     ],
     faqs: [
       {
-        q: "Are these typing games free?",
-        a: "Yes. Keyboard Adventure is free in the browser with no signup wall.",
+        q: "Is this a speed typing game?",
+        a: "No. There is no WPM race. The lesson waits for the correct key.",
       },
       {
-        q: "What ages are these kids typing games for?",
-        a: "About ages 4–8, starting with single letters rather than full touch-typing drills.",
+        q: "Who is it for?",
+        a: "Children about ages 4–8 who are new to a physical keyboard.",
       },
     ],
   },
   {
     slug: "learn-to-type-for-kids",
-    title: "Learn to Type for Kids Ages 4–8 | Beginner Keyboard Lessons",
+    title: "Learn to Type for Kids Ages 4–8 | Keyboard Adventure",
     description:
-      "Help kids learn to type ages 4–8 with beginner keyboard lessons: giant letters, pictures, finger hints, and accurate key matching.",
+      "A calm path to learn to type for kids ages 4–8: F and J first, then space, then new keys with short review visits.",
     h1: "Learn to type for kids ages 4–8",
-    eyebrow: "Beginner keyboard lessons",
+    eyebrow: "Lesson path · Ages 4–8",
     intro:
-      "Kids learn to type best when the screen is calm and clear. Keyboard Adventure teaches beginner typing with one target letter, spoken cues, and a finger hint under the key — not crowded drills meant for older students.",
+      "Learning to type at four to eight should feel like guided play. Keyboard Adventure unlocks keys in order so early learners map letters to keys without adult drill sheets.",
     sections: [
       {
-        heading: "A gentle path into typing",
-        body: "Lesson 1 focuses on F and J. Lesson 2 adds the space bar. Later lessons introduce new keys while a few finished keys visit for review. Wrong presses never jump the child ahead.",
+        heading: "Typing games for 4- and 5-year-olds",
+        body: "If a child recognizes a few letters, they can start with one giant target and picture support. Sessions stay short; wrong keys never skip ahead.",
       },
       {
-        heading: "Visual + voice support",
-        body: "Pictures that start with the letter (Fish for F) appear before typing. Friendly local device voices can name the picture and ask for the key without sending the child’s name to cloud TTS when local-only mode is on.",
+        heading: "Ages 6–8: accuracy and independence",
+        body: "Older beginners still see one letter at a time, but finished keys visit as “old friends” for review while new keys unlock after earlier lessons are done.",
       },
       {
-        heading: "Progress that stays private",
-        body: "Stars and completed lessons stay in the browser on this device. Parents can reset progress anytime. Nothing requires an account.",
+        heading: "Voice and pictures",
+        body: "Optional local device voices name pictures and ask for keys. Parents can require local-only speech so names never go to cloud text-to-speech.",
       },
     ],
     keywords: [
       "learn to type for kids",
-      "learn to type ages 4-8",
+      "typing games for 4-year-olds",
+      "typing games for 5-year-olds",
       "beginner typing for children",
-      "kids keyboard lessons",
     ],
     faqs: [
       {
@@ -195,38 +196,38 @@ export const SEO_PAGES: SeoPage[] = [
       },
       {
         q: "Is this full touch typing?",
-        a: "It is early keyboard practice and letter-to-key mapping, the foundation before later speed drills.",
+        a: "It is early keyboard practice and letter-to-key mapping — the foundation before later speed drills.",
       },
     ],
   },
   {
     slug: "preschool-keyboard-practice",
-    title: "Preschool Keyboard Practice | Kindergarten Typing for Kids",
+    title: "Preschool & Kindergarten Keyboard Practice | Keyboard Adventure",
     description:
-      "Preschool and kindergarten keyboard practice with giant letters, ABC pictures, and accurate key presses. Free, calm, and ad-free.",
-    h1: "Preschool keyboard practice",
-    eyebrow: "Preschool · Kindergarten · ABC",
+      "Preschool and kindergarten keyboard practice with ABC pictures, calm turns, and accurate key presses — not timed WPM tests.",
+    h1: "Preschool and kindergarten keyboard practice",
+    eyebrow: "Preschool · Kindergarten",
     intro:
-      "Preschool keyboard practice should feel like play, not a spreadsheet. Keyboard Adventure is built for kindergarten and early learners who need ABC letter recognition tied to real keys.",
+      "Kindergarten typing games should feel like play. Keyboard Adventure ties letter recognition to real keys with short turns parents and teachers can fit into a busy day.",
     sections: [
       {
-        heading: "ABC meets the keyboard",
-        body: "Each turn pairs a letter with a familiar object. Children press that key on a physical keyboard while a toy board and finger hint show where it lives.",
+        heading: "Keyboarding activities for kindergarten",
+        body: "Each turn pairs a letter with a familiar object. Children press that key while a toy board and finger hint show where it lives — useful for classroom rotation stations without student accounts.",
       },
       {
         heading: "Calm for short attention spans",
-        body: "Short turns, clear success moments, and optional reduced motion keep sessions friendly for preschoolers. Parents control voice speed and camera features separately.",
+        body: "Clear success moments and optional reduced motion keep sessions friendly. Parents control voice speed and keep the optional camera feature off by default.",
       },
       {
-        heading: "Classroom or home",
-        body: "No student accounts to manage. Open the site, set a first name locally if you like, and start. Progress is stored only on that browser.",
+        heading: "Home or classroom",
+        body: "No roster to manage. Open the site on a shared computer, optionally set a local first name, and start. Progress stays in that browser only.",
       },
     ],
     keywords: [
       "preschool keyboard practice",
       "kindergarten typing games",
-      "ABC typing for preschool",
-      "early childhood keyboard skills",
+      "keyboarding activities for kindergarten",
+      "keyboard practice for preschoolers",
     ],
     faqs: [
       {
@@ -234,39 +235,39 @@ export const SEO_PAGES: SeoPage[] = [
         a: "Yes. Kindergarten typing here means letter keys and space, not timed WPM tests.",
       },
       {
-        q: "Do you need a mouse?",
-        a: "A keyboard is the main tool. Clicks start lessons; typing is the skill being practiced.",
+        q: "Do classrooms need accounts?",
+        a: "No. Progress is device-local in the browser.",
       },
     ],
   },
   {
     slug: "finger-placement-for-kids",
-    title: "Finger Placement for Kids | Home Row Typing Hints",
+    title: "Typing Finger Placement for Kids: Beginner Guide | Keyboard Adventure",
     description:
-      "Teach kids finger placement and home-row basics with on-screen finger hints, F/J bumps, and one-key-at-a-time practice.",
-    h1: "Finger placement for kids",
-    eyebrow: "Home row · Finger hints",
+      "Beginner typing finger placement for kids: on-screen finger hints, F/J bumps, and one-key practice without rushing.",
+    h1: "Typing finger placement for kids",
+    eyebrow: "Finger hints · Beginner guide",
     intro:
-      "Finger placement for kids starts with seeing which finger belongs on which key. Keyboard Adventure highlights the target key and shows a finger hint underneath so early typists learn home-row geography.",
+      "Finger placement for typing starts with seeing which finger belongs on which key. Keyboard Adventure highlights the target and shows a finger hint underneath so little learners learn home-row geography.",
     sections: [
       {
-        heading: "F and J bumps matter",
-        body: "Early lessons emphasize F and J — the home-row anchors with tactile bumps on real keyboards — so children can find their place without looking at every key.",
+        heading: "See the hint under the key",
+        body: "On desktop, a finger guide sits under the target key on the toy QWERTY. That visual beats guessing across a full keyboard.",
       },
       {
-        heading: "Toy keyboard that matches real layouts",
-        body: "Parents can lock English, German, or French layouts for the on-screen board. Hints follow that layout while correct answers still match the letter shown.",
+        heading: "Layouts parents can lock",
+        body: "English, German, or French layouts change the toy board and hints. Correct answers still match the letter shown on screen.",
       },
       {
-        heading: "Practice without rushing",
-        body: "There is no penalty timer that forces wrong guesses. Accuracy comes first; speed can grow later.",
+        heading: "Accuracy first",
+        body: "No penalty timer forces wrong guesses. Speed can grow later once placement feels familiar.",
       },
     ],
     keywords: [
+      "finger placement for typing",
       "finger placement for kids",
-      "home row keys for kids",
-      "finger typing for children",
-      "learn home row typing kids",
+      "typing finger chart kids",
+      "home row finger hints",
     ],
     faqs: [
       {
@@ -281,31 +282,31 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "home-row-keys-for-kids",
-    title: "Home Row Keys for Kids | F and J Keyboard Practice",
+    title: "Home Row Typing Practice for Kids: F and J | Keyboard Adventure",
     description:
-      "Learn home row keys for kids with F and J first, tactile bumps, finger hints, and accurate one-key practice. Free in the browser.",
-    h1: "Home row keys for kids",
-    eyebrow: "F · J · Home row anchors",
+      "Home row typing for kids starts with F and J — tactile bumps, finger hints, and accurate one-key practice.",
+    h1: "Home row typing practice for kids (F and J)",
+    eyebrow: "Home row · F · J",
     intro:
-      "Home row keys for kids start with F and J — the anchors with bumps on a real keyboard. Keyboard Adventure opens there so children can plant their hands before more letters arrive.",
+      "Home row typing for kids begins with F and J, the anchors with bumps on a real keyboard. Keyboard Adventure opens there so children can plant their hands before more letters arrive.",
     sections: [
       {
         heading: "Why F and J come first",
-        body: "Lesson 1 focuses on F and J so early typists feel the home-row bumps and see a finger hint under each target. That geography matters more than racing the alphabet in random order.",
+        body: "Lesson 1 focuses on those home-row keys so early typists feel the bumps and see a finger hint under each target.",
       },
       {
         heading: "Then space, then new keys",
-        body: "After F and J, a later lesson adds the space bar. New keys unlock in order while finished letters can visit as short review — still one giant letter on screen at a time.",
+        body: "A later lesson adds the space bar. New keys unlock in order while finished letters visit as short review — still one giant letter at a time.",
       },
       {
-        heading: "Home row without adult drills",
-        body: "This is not a timed WPM test. Wrong keys never skip ahead. Parents get a calm path into home-row basics that matches preschool and early elementary attention spans.",
+        heading: "Not an adult home-row drill",
+        body: "Wrong keys never skip ahead. The path matches preschool and early elementary attention spans.",
       },
     ],
     keywords: [
+      "home row typing for kids",
       "home row keys for kids",
       "F and J keys for beginners",
-      "home row typing for children",
       "learn home row kids",
     ],
     faqs: [
@@ -314,38 +315,38 @@ export const SEO_PAGES: SeoPage[] = [
         a: "Yes. The first lesson practices F and J, the home-row keys with tactile bumps.",
       },
       {
-        q: "Is this the same as full touch typing?",
-        a: "It builds home-row awareness and letter-to-key mapping first. Full speed drills can come later.",
+        q: "Is this full touch typing?",
+        a: "It builds home-row awareness and letter-to-key mapping first.",
       },
     ],
   },
   {
     slug: "free-typing-practice-for-children",
-    title: "Free Typing Practice for Children | No Signup, No Ads",
+    title: "Free Typing Practice Without Ads or Signup | Keyboard Adventure",
     description:
-      "Free typing practice for children in the browser. No signup, no ads, no downloads — private progress on this device only.",
-    h1: "Free typing practice for children",
-    eyebrow: "No signup · No ads · No download",
+      "Free typing practice for children with no signup wall and no ads. Progress stays on this device; camera stays off unless a parent allows it.",
+    h1: "Free typing practice without ads or signup",
+    eyebrow: "Privacy · No signup · No ads",
     intro:
-      "Parents searching for free typing practice for children often hit paywalls or ad-heavy clones. Keyboard Adventure is free to use, stores progress locally, and never puts the child’s name in URLs or SEO text.",
+      "This guide is about trust: what “free” means in Keyboard Adventure, what never leaves the device, and how parent settings protect little learners. For the main play experience, use the homepage.",
     sections: [
       {
-        heading: "What “free” means here",
-        body: "Open the site and play. There is no account wall, no in-app purchase for core lessons, and no advertising inside the product.",
+        heading: "No account wall",
+        body: "Open the site and play. There is no subscription gate for core lessons and no advertising inside the product.",
       },
       {
-        heading: "Privacy-minded by design",
-        body: "Name and progress stay in the browser on this device only. Optional Magic Dress-Up camera stays off until a parent allows it and the child starts the mirror; tracking runs on-device.",
+        heading: "Device-local progress",
+        body: "Name and progress stay in the browser on this device. Parents can reset lessons anytime. Nothing requires creating a cloud profile.",
       },
       {
-        heading: "Start in under a minute",
-        body: "Enter a first name (letters and simple punctuation), tap Let’s Play, and begin with F and J. Parent settings can change layout, voice, and reset progress.",
+        heading: "Camera and voice defaults",
+        body: "Magic Dress-Up camera stays off until a parent allows it and the child starts the mirror; tracking runs on-device. Local-only voice mode refuses cloud TTS rather than sending a child’s name away.",
       },
     ],
     keywords: [
+      "typing games without ads",
+      "typing games without signup",
       "free typing practice for children",
-      "free kids typing online",
-      "typing practice no signup",
       "ad free typing for kids",
     ],
     faqs: [
@@ -361,32 +362,32 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "abc-typing-for-kids",
-    title: "ABC Typing for Kids | Letter Recognition on the Keyboard",
+    title: "ABC Typing Games for Kids: Learn Keyboard Letters | Keyboard Adventure",
     description:
-      "ABC typing for kids: match letters to keys with pictures (Fish for F), giant targets, and accurate practice for early readers.",
-    h1: "ABC typing for kids",
-    eyebrow: "Letters · Sounds · Keys",
+      "ABC typing games for kids: letter recognition meets the keyboard with pictures (Fish for F), giant targets, and accurate practice.",
+    h1: "ABC typing games: learn keyboard letters",
+    eyebrow: "ABC · Letter recognition",
     intro:
-      "ABC typing for kids bridges letter recognition and the keyboard. Each turn shows a letter and an object that starts with that letter before asking the child to find the matching key.",
+      "ABC keyboard games bridge letter recognition and real keys. Each turn shows a letter and an object that starts with that letter before asking the child to find the matching key.",
     sections: [
       {
         heading: "Picture → letter → key",
-        body: "The first time a letter appears, related pictures rotate (for example Fish, Frog, Flower for F). Later visits keep a clear picture while the child types that letter once per turn.",
+        body: "The first time a letter appears, related pictures can rotate (Fish, Frog, Flower for F). Later visits keep a clear picture while the child types that letter once per turn.",
       },
       {
         heading: "Speech that supports reading",
-        body: "Voice can name the picture and ask for the key. Parents pick Friendly or Calm voices and can require local-only voices so the child’s name never goes to cloud speech services.",
+        body: "Voice can name the picture and ask for the key. Parents pick Friendly or Calm voices and can require local-only voices.",
       },
       {
         heading: "From ABC to more keys",
-        body: "As lessons finish, new letters join the map. Review visits of “old friends” keep earlier letters warm without stuffing the screen with many targets at once.",
+        body: "As lessons finish, new letters join the map. Review visits keep earlier letters warm without stuffing the screen with many targets.",
       },
     ],
     keywords: [
       "ABC typing for kids",
-      "letter typing games",
-      "alphabet keyboard practice",
-      "letter recognition typing",
+      "ABC keyboard games",
+      "letter recognition typing game",
+      "learn keyboard letters",
     ],
     faqs: [
       {
@@ -401,25 +402,25 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "parents",
-    title: "Parents Guide | Keyboard Adventure Typing for Kids",
+    title: "Parents' Guide to Keyboard Adventure",
     description:
-      "Parent guide for Keyboard Adventure: ages, privacy, keyboard layouts, voice settings, Magic Mirror camera rules, and how lessons unlock.",
-    h1: "Parents guide to Keyboard Adventure",
+      "Parents' guide: ages 4–8, device-local progress, English/German/French layouts, voice settings, and Magic Mirror camera rules.",
+    h1: "Parents' guide to Keyboard Adventure",
     eyebrow: "Settings · Privacy · Lessons",
     intro:
-      "This parents guide explains how Keyboard Adventure teaches typing for kids, what stays on the device, and which settings matter before you hand over the keyboard.",
+      "Hand the keyboard over with confidence. This guide covers ages, layouts, voice, camera defaults, and how lessons unlock — without putting a child’s name in URLs or SEO text.",
     sections: [
       {
         heading: "Recommended setup",
-        body: "Use a laptop or desktop with a real keyboard. Set the child’s first name, choose Auto or a locked layout (English, German, French), pick a local voice, and leave Magic Mirror camera off unless you want dress-up play.",
+        body: "Use a laptop or desktop with a real keyboard. Set an optional local first name, choose Auto or a locked layout (English, German, French), prefer local voices, and leave Magic Mirror camera off unless you want dress-up play.",
       },
       {
         heading: "How lessons unlock",
-        body: "Lesson 2 unlocks after lesson 1 is finished, and so on. The map may note that old friends visit when review keys appear. Play again keeps the same opening letter while rotating review keys.",
+        body: "Lesson 2 unlocks after lesson 1 is finished, and so on. Review keys may visit as “old friends.” Play again keeps the same opening letter while rotating review keys.",
       },
       {
         heading: "Privacy contract",
-        body: "No accounts or ads. Name and progress stay in the browser. Camera frames are never uploaded. Local-only voice mode refuses cloud TTS rather than sending the child’s name away.",
+        body: "No accounts or ads. Name and progress stay in the browser. Camera frames are never uploaded. See the full privacy page for a plain-language summary.",
       },
     ],
     keywords: [
@@ -428,6 +429,128 @@ export const SEO_PAGES: SeoPage[] = [
       "parent settings typing kids",
     ],
     faqs: [...HOME_FAQS],
+  },
+  {
+    slug: "privacy",
+    title: "Privacy | Keyboard Adventure for Kids",
+    description:
+      "How Keyboard Adventure handles children’s privacy: device-local progress, optional local nickname, camera off by default, no ads.",
+    h1: "Privacy for little learners",
+    eyebrow: "Child privacy · Trust",
+    intro:
+      "Keyboard Adventure is built for children ages 4–8. Progress and an optional first name stay on this device. There are no accounts and no ads in the product.",
+    sections: [
+      {
+        heading: "What stays on the device",
+        body: "Lesson progress, stars, and an optional first name are stored in the browser on this computer or tablet. They are not uploaded to a Keyboard Adventure account — there is no account system.",
+      },
+      {
+        heading: "Camera and Magic Dress-Up",
+        body: "Camera access is off by default. A parent must allow Magic Mirror camera in settings, and the child must start the mirror. Face tracking runs on-device; frames are not recorded or uploaded by the app.",
+      },
+      {
+        heading: "Voice",
+        body: "Parents can require local-only system voices. When that setting is on, the app stays silent rather than sending speech — including a child’s name — to cloud text-to-speech.",
+      },
+      {
+        heading: "Analytics",
+        body: "Optional Vercel Web Analytics may record anonymous page views. It does not include the child’s name. Do not add advertising pixels to this product.",
+      },
+    ],
+    keywords: [
+      "keyboard adventure privacy",
+      "kids typing game privacy",
+      "COPPA mindful typing game",
+    ],
+    faqs: [
+      {
+        q: "Is a real name required?",
+        a: "No. A first name is optional local text for spoken encouragement. You can use a nickname.",
+      },
+      {
+        q: "Are there ads or trackers for advertising?",
+        a: "No advertising is shown in the product, and we do not add ad pixels for marketing measurement.",
+      },
+    ],
+  },
+  {
+    slug: "about",
+    title: "About Keyboard Adventure | Typing for Little Learners",
+    description:
+      "Why Keyboard Adventure exists: a joyful first step into typing for ages 4–8 — accuracy before speed, pictures, and privacy-conscious design.",
+    h1: "About Keyboard Adventure",
+    eyebrow: "Little fingers. Big adventures.",
+    intro:
+      "Little fingers. Big adventures. Keyboard Adventure is a free browser game that introduces the keyboard one letter at a time for children about ages 4–8.",
+    sections: [
+      {
+        heading: "Designed for little learners",
+        body: "Giant letters, picture cues, and optional voice keep the screen calm. Wrong keys never skip ahead, so muscle memory builds on the right key.",
+      },
+      {
+        heading: "Accuracy before speed",
+        body: "We do not compete with adult WPM trainers. The product is a gentle introduction for first-time keyboard users at home or in early classrooms.",
+      },
+      {
+        heading: "Privacy-conscious by default",
+        body: "No accounts, no ads, device-local progress, camera off until a parent allows it. See Privacy for details.",
+      },
+    ],
+    keywords: [
+      "about keyboard adventure",
+      "kids typing game story",
+      "first keyboard learning",
+    ],
+    faqs: [
+      {
+        q: "Is Keyboard Adventure free?",
+        a: "Yes. Core lessons are free in the browser with no signup wall.",
+      },
+      {
+        q: "Which layouts are supported?",
+        a: "Parents can use Auto, English, German, or French for the toy keyboard and finger hints.",
+      },
+    ],
+  },
+  {
+    slug: "teachers",
+    title: "Teachers' Guide | Keyboard Adventure Classroom Use",
+    description:
+      "Use Keyboard Adventure in kindergarten and early elementary: no student accounts, calm turns, accuracy-first keyboard practice.",
+    h1: "Teachers' guide for classroom keyboard practice",
+    eyebrow: "Classroom · Kindergarten · Homeschool",
+    intro:
+      "Keyboard Adventure works on shared computers without a student roster. Short accuracy-first turns fit rotation stations and homeschool keyboarding activities.",
+    sections: [
+      {
+        heading: "No accounts to manage",
+        body: "Open the site, optionally set a local display name, and start. Progress stays in that browser — useful for lab machines you wipe between classes.",
+      },
+      {
+        heading: "What children practice",
+        body: "Letter-to-key mapping with pictures, home-row F and J, space bar, and finger hints on desktop. Not a timed typing test.",
+      },
+      {
+        heading: "Suggested use",
+        body: "Five to ten minutes per child, physical keyboards preferred, Magic Dress-Up camera left off unless you explicitly want it for a supervised activity.",
+      },
+    ],
+    keywords: [
+      "keyboarding activities for kindergarten",
+      "typing practice for homeschool",
+      "classroom typing games kids",
+      "teachers keyboard adventure",
+    ],
+    faqs: [
+      {
+        q: "Can a whole class share one computer?",
+        a: "Yes. Progress is local to the browser; reset from parent settings between students if needed.",
+      },
+      {
+        q: "Do you sell school licenses?",
+        a: "Core play is free in the browser. There is no separate school signup product today.",
+      },
+    ],
   },
 ];
 
